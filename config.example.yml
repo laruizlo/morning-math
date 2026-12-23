@@ -1,0 +1,60 @@
+# Every setting, with examples. Copy what you need into config.yml.
+
+schedule: daily           # default, at 06:00; or hourly, weekly (Mondays at 06:00), or a cron string
+timezone: UTC             # for the schedule and the dates, e.g. Europe/London
+
+llm:                      # optional: remove this block for plain matches
+  provider: anthropic     # needs the secret ANTHROPIC_API_KEY; or ollama for a local model
+  model: claude-opus-5-5  # with ollama, any model you have pulled
+  # url: http://localhost:11434   # where Ollama listens
+
+cache:
+  keep_days: 30           # counted from when an item was last in a feed
+
+# webhook_env is the NAME of the environment variable or repo secret that holds the URL.
+channels:
+  papers: { type: discord, webhook_env: DISCORD_PAPERS_WEBHOOK }
+  github: { type: slack, webhook_env: SLACK_GITHUB_WEBHOOK }
+  # team: { type: teams, webhook_env: TEAMS_WEBHOOK }
+
+sources:
+  - name: anthropic-github
+    type: github
+    org: anthropics       # new repos and releases across the organisation
+    # repos: [owner/name]     # releases of single repos
+    # commits: [owner/name]   # every commit to these repos
+    channel: github       # no filter: send everything
+
+  - name: eprint
+    type: iacr-eprint
+    channel: papers
+    filter:
+      # Whole words, any case. Plurals match too, and * stands for any ending (cryptanaly*).
+      keywords: { any: [lattice, isogeny, FHE, cryptanalysis], none: [survey] }
+
+  - name: arxiv-crypto
+    type: arxiv
+    categories: [cs.CR, quant-ph]
+    channel: papers
+    filter:
+      keywords: { any: [lattice, cryptanalysis] }
+      authors: ["Daniel J. Bernstein"]    # always included, even when no keyword matches
+      interest: "new attacks on lattice schemes"    # used only with an LLM
+      # min_score: 4      # hide papers scored lower, out of 10; without it, scores only set the order
+
+  - name: hexagon-quantum
+    type: hexagon
+    feeds: [physics]      # a group (math, cs, stat, physics), a subject such as math.NT, or all
+    channel: papers
+    filter:
+      keywords: { any: [quantum algorithm] }
+      interest: "new quantum algorithms"
+
+  # Mailing lists, from a mailbox subscribed to them.
+  # - name: lists
+  #   type: mail
+  #   host: imap.example.com
+  #   user_env: MAIL_USER
+  #   password_env: MAIL_PASSWORD
+  #   lists: [pqc-forum, cfrg]
+  #   channel: papers

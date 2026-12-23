@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Cryptology ePrint Archive</title>
+    <link>https://eprint.iacr.org/rss/rss.xml</link>
+    <description>The Cryptology ePrint Archive provides rapid access to recent
+      research in cryptology. Papers have been placed here by the
+      authors and did not undergo any refereeing process other than
+      verifying that the work seems to be within the scope of
+      cryptology and meets some minimal acceptance criteria and
+      publishing conditions.</description>
+    <atom:link href="https://eprint.iacr.org/rss/rss.xml" rel="self"/>
+    <category>Applications</category>
+    <category>Cryptographic protocols</category>
+    <category>Foundations</category>
+    <category>Implementation</category>
+    <category>Secret-key cryptography</category>
+    <category>Public-key cryptography</category>
+    <category>Attacks and cryptanalysis</category>
+    <copyright>Metadata is available under the CC0 license https://creativecommons.org/publicdomain/zero/1.0/. Each article has a PDF with different license specified for each one.</copyright>
+    <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+    <generator>None of your business</generator>
+    <image>
+      <url>https://iacr.org/img/logo/iacrlogo_small.png</url>
+      <title>Cryptology ePrint Archive</title>
+      <link>https://eprint.iacr.org/rss/rss.xml</link>
+    </image>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 22 Dec 2026 21:59:53 +0000</lastBuildDate>
+    <ttl>1440</ttl>
+    <item>
+      <title>Into the Graph-Verse: 2n/3-Bit Preimage Resistance of the XOR Combiner of HAIFA-Like Hash Functions</title>
+      <link>https://eprint.iacr.org/2026/3553</link>
+      <description><![CDATA[In their seminal work in Eurocrypt 2015, Leurent and Wang showed that XORing two Merkle-Damgård (MD) hash functions weakens their preimage resistance. They showed an attack with complexity Tilde{O}(2^{5n/6}) compression function queries. Since then, many improvements have been proposed, with the best known attack achieving complexity Tilde{O}(2^{3n/5}). On the other hand, the best known proof for this construction comes from Hoch and Shamir in 2008 with a birthday bound.
+
+Interestingly, out of the proposed attacks, only the original Leurent and Wang attack applies to the HAIFA construction. HAIFA is a strengthened version of MD, where each compression function call also takes the size of the message processed up to that call. This makes the best known attack of complexity Tilde{O}(2^{5n/6}), while the best known bound is the birthday indifferentiability bound. The gap between these two remained open.
+
+In this work, we study the problem in the ideal compression function and ideal cipher models. We prove that no attack on the preimage resistance of the XOR of two HAIFA hash functions exists with complexity lower than O(2^{2n/3}). This narrows the gap to the best known attack, and separates HAIFA from MD from the perspective of the XOR combiner.
+
+The main contribution of this work (beyond the new bound) is two ideas. The first is the layered graph representation of the query transcript, where internal states are represented by a sequence of bipartite graphs, the vertices of their graphs are connected to each other through a directed acyclic graph. These two types of graphs interact with each other in interesting ways that help the adversary. From the attack perspective, the adversary can be seen as a being navigating this universe of layered graphs, until it lands inside one layer that maximizes its advantage.
+
+The second idea is viewing a subset of the directed edges from one layer to the next as a graph homomorphism. The maximum average degree of each layer graph directly impacts the advantage if the adversary lands on that layer, and the adversary can increase the maximum average degree by finding collisions in the queries corresponding to that level. The core assumption that makes this line of reasoning work is that the queries in different layers are independent of other layers.]]></description>
+      <guid isPermaLink="true">https://eprint.iacr.org/2026/3553</guid>
+      <category>Secret-key cryptography</category>
+      <enclosure url="https://eprint.iacr.org/2026/3553.pdf" length="410343" type="application/pdf"/>
+      <pubDate>Tue, 22 Dec 2026 21:59:53 +0000</pubDate>
+      <dc:creator>Mustafa Khairallah</dc:creator>
+      <dc:rights>https://creativecommons.org/licenses/by/4.0/</dc:rights>
+    </item>
+    <item>
+      <title>Incrementally Verifiable Computation in the Random Oracle Model</title>
+      <link>https://eprint.iacr.org/2026/3552</link>
+      <description><![CDATA[Incrementally verifiable computation (IVC), introduced by Valiant (2008), allows a verifier to check a long computation without replaying it. At each step, the prover updates a short proof that the current state is reachable from the initial state.
+
+Valiant asked whether IVC is possible in the random oracle model (ROM). He proposed a construction that recursively composes proofs of knowledge. Instantiating it with the computationally sound proofs of Micali (2000) would require a non-black-box use of the random oracle. This approach was later ruled out in the ROM. More generally, Valiant's conjecture states that IVC for deterministic computations (IVC for P) is impossible in the ROM.
+
+We disprove this conjecture by giving the first construction of IVC for P from a random oracle alone. We also implement our construction.
+On iterated SHA-256, our implementation is competitive with existing IVC implementations.
+
+What about IVC for NP? Here the prover receives a local witness at each step. Assuming one-way functions exist, we rule out IVC for NP with black-box knowledge soundness in the ROM. This leaves open whether IVC for NP with ordinary soundness is possible.]]></description>
+      <guid isPermaLink="true">https://eprint.iacr.org/2026/3552</guid>
+      <category>Foundations</category>
+      <enclosure url="https://eprint.iacr.org/2026/3552.pdf" length="801003" type="application/pdf"/>
+      <pubDate>Tue, 22 Dec 2026 21:34:19 +0000</pubDate>
+      <dc:creator>Ziyi Guan</dc:creator>
+      <dc:rights>https://creativecommons.org/licenses/by/4.0/</dc:rights>
+    </item>
+    <item>
+      <title>One-Way Equivocable Encodings: Shorter Standard-Model Signatures from DDH and LWE without Lattice Trapdoors</title>
+      <link>https://eprint.iacr.org/2026/3551</link>
+      <description><![CDATA[Short signatures without random oracles are known from RSA, pairings and lattices. In pairing-free groups of prime order the first such scheme was given only recently, by Catalano, Frasca and Giunta (CFG, EUROCRYPT 2026), from DDH. Its signatures consist of about nine field elements, and a follow-up work (CFG$^+$) reduced them to about six.
+
+In this paper we generalize (and simplify) the methodology behind these schemes. First, we introduce one-way equivocable encodings, which capture the function families of CFG and CFG$^+$, and show that any such encoding yields signatures in the standard model.  Our security proof is considerably simpler and provides a new argument to switch trapdoors without the leftover hash lemma, which we see as a technical contribution of independent interest.
+
+We then instantiate equivocable encoding from either DDH or LWE.
+Under DDH, we obtain signatures as short as $2.25$ field elements secure against $2^{64}$ signing queries. The scheme naturally extends to $k$-Rank DDH (with signatures slightly larger than $2k$ field elements), and has a verification key about six times smaller than that of CFG$^+$. 
+
+Under LWE, we obtain stateless signatures that do not require lattice trapdoor or Gaussian sampling, and consist only of about $25\,$KiB at $128$ bits of security. However, the resulting verification key is very large (about $18\,$TB) and thus see this scheme mainly as a feasibility result.]]></description>
+      <guid isPermaLink="true">https://eprint.iacr.org/2026/3551</guid>
+      <category>Foundations</category>
+      <enclosure url="https://eprint.iacr.org/2026/3551.pdf" length="648266" type="application/pdf"/>
+      <pubDate>Tue, 22 Dec 2026 21:09:09 +0000</pubDate>
+      <dc:creator>Dario Catalano</dc:creator>
+      <dc:creator>Valentina Frasca</dc:creator>
+      <dc:creator>Emanuele Giunta</dc:creator>
+      <dc:rights>https://creativecommons.org/licenses/by/4.0/</dc:rights>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,31 @@
+[project]
+name = "morning-math"
+version = "0.1.0"
+description = "A daily digest of new research papers and code, sent to Discord, Slack or Teams"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.25",
+    "croniter>=8.0",
+    "feedparser>=6.0.14",
+    "httpx>=0.29",
+    "pypdf>=7.4",
+    "pyyaml>=6.0.5",
+    "tzdata",
+]
+
+[project.scripts]
+morning-math = "morning_math.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

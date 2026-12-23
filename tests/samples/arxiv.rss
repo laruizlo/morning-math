@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>quant-ph, cs.CR updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/quant-ph+cs.CR</link>
+    <description>quant-ph, cs.CR updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/quant-ph+cs.CR" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 23 Dec 2026 06:16:25 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>When more trials require more information per trial</title>
+      <link>https://arxiv.org/abs/2612.35536</link>
+      <description>arXiv:2612.35536v1 Announce Type: new 
+Abstract: Experimental design usually asks how many trials an instrument needs. However, more trials can require more information per trial. With sensing, noise, hypotheses and false-positive limit fixed, we determine the fewest per-trial readout outcomes needed for full-reading statistical power at a planned sample size. This minimum can rise or fall as power grows. We identify when one bit always suffices, even under nulls with memory; otherwise, the straight ends of the single-trial power curve predict the first loss at almost every limit. One bit can match full power through any length yet lose nearly all later. Held-out gamma-ray data matched all eight minima; a Bell-test photon model predicts 7.68\% power for the best bit versus 99.99\% with three labels at 5\%.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35536v1</guid>
+      <category>quant-ph</category>
+      <category>physics.data-an</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Lei You</dc:creator>
+    </item>
+    <item>
+      <title>FRESCO: Evaluating Authorization Freshness Across Independently Committing Systems in Banking and Insurance</title>
+      <link>https://arxiv.org/abs/2612.35541</link>
+      <description>arXiv:2612.35541v1 Announce Type: cross 
+Abstract: Banking and insurance workflows often verify authorization evidence in one system and commit business effects in another. When the two systems commit independently, evidence may change after verification, so stale decisions can still reach the ledger. Withdrawn payment consents, retroactive device-assignment corrections, and late sensor readings each impose different temporal rules. Prior authorization-consistency work does not compare enforcement strategies under these conditions. This paper introduces FRESCO (Freshness Evaluation of Strategies at Commit), which evaluates synchronous reads, pushed invalidation with a freshness limit, expiring leases, and a writer-side fence. A bitemporal reference checker scores each action against the evidence known at commit and the history known after correction. A Linux testbed ran 4,860 paired trials with 583,200 offered actions under delay, reordering, partition, and clock offset. During partition, the fence completed the most actions but recorded 1.58% stale commits, against 0.31% for synchronous reads. Extending the lease budget from 50 to 200 ms raised stale commits about 4.5-fold. Reconciliation applied all 4,387 expected adjustments without error. For payment initiation, synchronous reads and pushed invalidation reduced stale commits but did not eliminate them, while retroactive domains require reconciliation regardless of strategy. Code and data are available at https://github.com/joyjitroy/FRESCO.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35541v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <category>cs.CR</category>
+      <category>cs.DB</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/publicdomain/zero/1.0/</dc:rights>
+      <dc:creator>Manjari Mettu, Sathiesh Veera, Joyjit Roy</dc:creator>
+    </item>
+    <item>
+      <title>Measurement-Induced Entanglement Phase Transition in Random Bilocal Circuits</title>
+      <link>https://arxiv.org/abs/2201.12704</link>
+      <description>arXiv:2201.12704v3 Announce Type: replace 
+Abstract: Measurement-induced entanglement phase transitions, caused by the competition between entangling unitary dynamics and disentangling projective measurements, have been studied in various random circuit models in recent years. In this paper, we study the dynamics of averaged purity for a simple $N$-qudit Brownian circuit model with all-to-all random interaction and measurements. In the large-$N$ limit, our model is mapped to a one-dimensional quantum chain in the semi-classical limit, which allows us to analytically study critical behaviors and various other properties of the model. We show that there are two phases distinguished by the behavior of the total system entropy in the long time. In addition, the two phases also have distinct subsystem entropy behavior. The low measurement rate phase has a first-derivative discontinuity in the behavior of second Renyi entropy versus subsystem size, similar to the "Page curve" of a random state, while the other phase has a smooth entropy curve.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2201.12704v3</guid>
+      <category>quant-ph</category>
+      <category>cond-mat.stat-mech</category>
+      <category>hep-th</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Xuyang Yu, Xiao-Liang Qi</dc:creator>
+    </item>
+    <item>
+      <title>Universal nondiffractive topological spin textures in vortex cores of light and sound</title>
+      <link>https://arxiv.org/abs/2512.02964</link>
+      <description>arXiv:2512.02964v2 Announce Type: replace-cross 
+Abstract: We report universal nondiffractive topological textures of the spin angular momentum in the vortex cores of optical and acoustic beams. Using Laguerre-Gaussian modes as a unified analytical framework, we derive universal nondiffractive propagating spin merons for unit-charge vortices, with their sign controlled by the wavefront helicity. The predicted spin textures are observed experimentally for both acoustic and optical waves by reconstructing the three-dimensional spin vector field from full three-dimensional field measurements. Exact numerical solutions further confirm the predicted spin textures beyond the paraxial approximation. Finally, we show that the universality of unit-charge spin merons does not extend to higher-order vortices. While higher-order acoustic vortices preserve spin merons, as confirmed experimentally, our theory predicts that higher-order optical vortices become carrier-mode dependent and can support first-order spin skyrmions.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2512.02964v2</guid>
+      <category>physics.optics</category>
+      <category>quant-ph</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Elena Annenkova, Marko \v{S}imi{\'c}, Peter Banzer, Andrei Afanasev, Etienne Brasselet</dc:creator>
+    </item>
+  </channel>
+</rss>

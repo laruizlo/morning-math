@@ -1,0 +1,12 @@
+# Your settings. See config.example.yml for every kind of source and channel.
+schedule: daily
+
+channels:
+  papers: { type: discord, webhook_env: DISCORD_PAPERS_WEBHOOK }
+
+sources:
+  - name: eprint
+    type: iacr-eprint
+    channel: papers
+    filter:
+      keywords: { any: [lattice, isogeny, FHE, cryptanalysis], none: [survey] }

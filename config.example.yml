@@ -16,6 +16,8 @@ channels:
   papers: { type: discord, webhook_env: DISCORD_PAPERS_WEBHOOK }
   github: { type: slack, webhook_env: SLACK_GITHUB_WEBHOOK }
   # team: { type: teams, webhook_env: TEAMS_WEBHOOK }
+  # One file a day for a website. abstracts: only these sources show theirs; without it, all do.
+  # site: { type: markdown, path: _morning_math, abstracts: [arxiv-crypto] }
 
 sources:
   - name: anthropic-github

@@ -1,0 +1,71 @@
+name: Digest
+
+on:
+  schedule:
+    # Wakes every six hours, away from the busy top of the hour. The config's `schedule`
+    # decides when a digest is sent. For hourly digests, also change this to "47 * * * *".
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      now:
+        description: Send the digest now, even if it is not due
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # to save the state branch
+
+concurrency:
+  group: digest
+
+jobs:
+  digest:
+    # The original repo only shares the code. Copies of it send digests.
+    if: github.repository != 'laruizlo/morning-math'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Load the saved state
+        run: |
+          # Exit code 2 means the branch does not exist yet. Anything else is a real
+          # failure, and carrying on without the state would send old items again.
+          code=0
+          git ls-remote --exit-code --heads origin state > /dev/null || code=$?
+          if [ "$code" -eq 0 ]; then
+            git fetch --depth=1 origin state
+            git worktree add -B state state-branch FETCH_HEAD
+          elif [ "$code" -eq 2 ]; then
+            git worktree add --orphan -b state state-branch
+          else
+            exit "$code"
+          fi
+
+      - name: Run
+        id: run
+        run: uv run --no-dev morning-math run --state state-branch/state.json ${NOW:+--now}
+        env:
+          NOW: ${{ inputs.now && '1' || '' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # Add a line for every webhook_env in your config, and a repo secret of the same name.
+          DISCORD_PAPERS_WEBHOOK: ${{ secrets.DISCORD_PAPERS_WEBHOOK }}
+          SLACK_GITHUB_WEBHOOK: ${{ secrets.SLACK_GITHUB_WEBHOOK }}
+          TEAMS_WEBHOOK: ${{ secrets.TEAMS_WEBHOOK }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+
+      - name: Save the state
+        # Also after a failed run, because some messages may already have been sent.
+        if: ${{ !cancelled() && steps.run.outcome != 'skipped' }}
+        run: |
+          [ -f state-branch/state.json ] || exit 0
+          git -C state-branch add state.json
+          git -C state-branch diff --cached --quiet && exit 0
+          git -C state-branch \
+            -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Save state"
+          git push origin state

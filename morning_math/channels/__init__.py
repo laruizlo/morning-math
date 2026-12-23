@@ -1,4 +1,4 @@
-"""One module per kind of channel. Each has messages(...), which splits a digest to fit.
+"""One module per kind of channel. Except for markdown, which writes files, each has messages(...), which splits a digest to fit.
 
 messages(heading, items, footer, limit) yields (payload, the items in it). `limit` is the
 number of characters of summary or abstract to show for each item.

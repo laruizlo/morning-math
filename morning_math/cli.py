@@ -66,6 +66,8 @@ def run_deep(config: Config, args: argparse.Namespace) -> bool:
     if not args.pdf:
         check_downloadable(pdf)
     channel = _deep_channel(config, args.channel, site)
+    if channel.type == "markdown":
+        raise ConfigError(f"a deep read can't go to {channel.name}, because it is a markdown channel. Choose another with --channel")
     http = Http()
     if not args.dry_run:
         pipeline.webhook(channel)  # a missing webhook should fail before the LLM is paid for

@@ -27,6 +27,12 @@ It now runs by itself, with a digest once a day after 06:00 UTC. GitHub sometime
 
 For Slack, create an app with an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/). For Teams, use the **Workflows** app and its template for posting to a channel when a webhook request is received.
 
+### Website
+
+A `markdown` channel writes each digest to a file named after its date, such as `2026-12-23.md`, in the folder given by `path`. It needs no secret. The items are in the file's front matter, which site generators such as Jekyll and Hugo can read, so the look is up to your site. Each has a `title`, `link`, `source` and list of `authors`, and may have an `abstract`, `summary`, `score` and `duplicate_of`. A day without new items has no file.
+
+Before you publish abstracts, check that the source allows it. `abstracts` limits them to the sources you name.
+
 ### Summaries
 
 Add an `llm` block to get a short summary of each item, a relevance score for any source with an `interest` line, and a check on papers with nearly the same title.

@@ -8,7 +8,8 @@ import yaml
 from croniter import croniter
 
 SCHEDULES = {"hourly": "0 * * * *", "daily": "0 6 * * *", "weekly": "0 6 * * 1"}
-CHANNEL_TYPES = ("discord", "slack", "teams")
+WEBHOOK_TYPES = ("discord", "slack", "teams")
+CHANNEL_TYPES = (*WEBHOOK_TYPES, "markdown")
 LLM_PROVIDERS = ("anthropic", "ollama")
 # Options per source type: (required, optional), besides name, type, channel and filter.
 SOURCE_OPTIONS = {
@@ -48,7 +49,9 @@ class Source:
 class Channel:
     name: str
     type: str
-    webhook_env: str
+    webhook_env: str = ""
+    path: Path | None = None  # markdown: the folder for the files
+    abstracts: list[str] | None = None  # markdown: sources to print abstracts from; None means all
 
 
 @dataclass
@@ -95,16 +98,7 @@ def parse(data: object) -> Config:
     if type(keep_days) is not int or keep_days < 1:
         raise ConfigError("cache: keep_days must be a whole number of days, 1 or more")
 
-    channels = {}
-    for name, value in _mapping(top["channels"], "channels").items():
-        where = f"channel {name}"
-        value = _mapping(value, where, ("type", "webhook_env"))
-        _one_of(value["type"], CHANNEL_TYPES, f"{where}: type")
-        if "://" in str(value["webhook_env"]):
-            raise ConfigError(
-                f"{where}: webhook_env must name an environment variable. The URL itself is a secret and must not be here"
-            )
-        channels[str(name)] = Channel(str(name), value["type"], str(value["webhook_env"]))
+    channels = {str(name): _channel(str(name), value) for name, value in _mapping(top["channels"], "channels").items()}
 
     if not isinstance(top["sources"], list) or not top["sources"]:
         raise ConfigError("sources: expected a list with at least one source")
@@ -113,8 +107,28 @@ def parse(data: object) -> Config:
     for name in names:
         if names.count(name) > 1:
             raise ConfigError(f"sources: two sources are named {name}")
+    for channel in channels.values():
+        for name in channel.abstracts or []:
+            _one_of(name, tuple(names), f"channel {channel.name}: abstracts")
 
     return Config(schedule, timezone, keep_days, channels, sources, _llm(top.get("llm")))
+
+
+def _channel(name: str, value: object) -> Channel:
+    where = f"channel {name}"
+    if not isinstance(value, dict) or "type" not in value:
+        raise ConfigError(f"{where}: type is required")
+    _one_of(value["type"], CHANNEL_TYPES, f"{where}: type")
+    if value["type"] == "markdown":
+        _mapping(value, where, ("type", "path"), ("abstracts",))
+        abstracts = _strings(value["abstracts"], f"{where}: abstracts") if "abstracts" in value else None
+        return Channel(name, "markdown", path=Path(str(value["path"])), abstracts=abstracts)
+    _mapping(value, where, ("type", "webhook_env"))
+    if "://" in str(value["webhook_env"]):
+        raise ConfigError(
+            f"{where}: webhook_env must name an environment variable. The URL itself is a secret and must not be here"
+        )
+    return Channel(name, value["type"], str(value["webhook_env"]))
 
 
 def _source(value: object, position: int, channels: dict) -> Source:

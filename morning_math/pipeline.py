@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from croniter import croniter
 
 from . import channels, sources
+from .channels import markdown
 from .config import Channel, Config, Source
 from .dedup import find_earlier
 from .filters import matches
@@ -76,9 +77,13 @@ def deliver(config: Config, state: State, http: Http, llm: LLM | None, now: date
         items = prepare(config, state, channel, llm)
         footer = failures(config, state, channel)
         try:
-            if items or footer:
+            if channel.type == "markdown":
+                if items:
+                    markdown.write(channel, items, now.astimezone(config.timezone).date())
+                state.queue[channel.name] = []
+            elif items or footer:
                 _send(channel, heading(config, items, now), items, footer, state, http)
-        except RequestFailed as error:
+        except (RequestFailed, OSError) as error:
             log.error("channel %s failed: %s", channel.name, error)
             all_sent = False
             continue

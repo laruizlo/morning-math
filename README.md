@@ -33,6 +33,19 @@ A `markdown` channel writes each digest to a file named after its date, such as 
 
 Before you publish abstracts, check that the source allows it. `abstracts` limits them to the sources you name.
 
+### Android app
+
+[`android/`](android) is an app that shows the digests of a `markdown` channel. It reads them from the public GitHub repo they are saved in, so the website itself needs no change.
+
+- It keeps the latest 30 days on the phone, and any papers you star, so they can be read offline.
+- It looks for new papers about every two hours and sends one notification when there are some.
+
+To use it with your own copy, change the repo and folder in [`config.xml`](android/app/src/main/res/values/config.xml), then open `android/` in Android Studio and run it, or build it from the command line with the Android SDK installed:
+
+```bash
+cd android && ./gradlew test assembleDebug
+```
+
 ### Summaries
 
 Add an `llm` block to get a short summary of each item, a relevance score for any source with an `interest` line, and a check on papers with nearly the same title.

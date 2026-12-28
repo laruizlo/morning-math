@@ -3,7 +3,6 @@ package io.github.laruizlo.morningmath
 import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -14,10 +13,8 @@ import android.os.Looper
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowInsets
 import android.widget.ListView
 import android.widget.TextView
-import android.widget.Toast
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
@@ -45,6 +42,7 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.tab_papers).setOnClickListener { showTab(saved = false) }
         findViewById<View>(R.id.tab_saved).setOnClickListener { showTab(saved = true) }
         findViewById<View>(R.id.refresh).setOnClickListener { refresh() }
+        findViewById<View>(R.id.settings).setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
 
         CheckService.schedule(this)
         if (state == null && Build.VERSION.SDK_INT >= 33 &&
@@ -167,11 +165,7 @@ class MainActivity : Activity() {
         val link = Uri.parse(paper.link)
         // Links come from outside feeds, so only web pages are opened.
         if (link.scheme != "https" && link.scheme != "http") return
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW, link).addCategory(Intent.CATEGORY_BROWSABLE))
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, R.string.no_browser, Toast.LENGTH_SHORT).show()
-        }
+        openWebPage(link)
     }
 
     private fun share(paper: Paper) {
@@ -180,15 +174,6 @@ class MainActivity : Activity() {
             .putExtra(Intent.EXTRA_SUBJECT, plainTex(paper.title))
             .putExtra(Intent.EXTRA_TEXT, "${plainTex(paper.title)}\n${paper.link}")
         startActivity(Intent.createChooser(send, null))
-    }
-
-    private fun keepClearOfSystemBars(root: View) {
-        if (Build.VERSION.SDK_INT < 30) return // older versions already do this
-        root.setOnApplyWindowInsetsListener { view, insets ->
-            val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            WindowInsets.CONSUMED
-        }
     }
 
     private companion object {

@@ -77,8 +77,15 @@ class AppTest {
     fun keepsOnlyTheLatestDays() {
         for (i in 1..31) files["2027-01-%02d.md".format(i)] = day("https://eprint.iacr.org/2027/$i")
         library.sync()
-        assertEquals(Library.DAYS_KEPT, library.days().size)
+        assertEquals(Preferences.MOST_DAYS, library.days().size)
         assertEquals("2027-01-31", library.days().first().date.toString())
+
+        Preferences(app).daysKept = 7
+        library.sync()
+        assertEquals(7, library.days().size)
+        Preferences(app).daysKept = 14
+        assertTrue(library.sync().isEmpty()) // older days that come back aren't new
+        assertEquals(14, library.days().size)
     }
 
     @Test

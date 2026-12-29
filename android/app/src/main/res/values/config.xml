@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The public GitHub repo and folder that a Morning Math "markdown" channel writes to. -->
+    <string name="digest_repo" translatable="false">laruizlo/laruizlo.github.io</string>
+    <string name="digest_folder" translatable="false">_morning_math</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Morning Math</string>
+    <string name="tab_papers">Papers</string>
+    <string name="tab_saved">Saved</string>
+    <string name="all_sources">All</string>
+    <string name="refresh">Check for new papers</string>
+    <string name="save">Save</string>
+    <string name="unsave">Remove from saved</string>
+    <string name="abstract_show">Show abstract</string>
+    <string name="abstract_hide">Hide abstract</string>
+    <string name="and_others">%s and others</string>
+    <string name="possible_duplicate">Possible duplicate of %s</string>
+    <string name="empty_loading">Getting the latest papers…</string>
+    <string name="empty_papers">No papers yet.</string>
+    <string name="empty_saved">Papers you save with the star appear here.</string>
+    <string name="offline">Couldn’t check for new papers. Showing the copy on this phone.</string>
+    <string name="offline_empty">Couldn’t get the papers. Check your connection and try again.</string>
+    <string name="no_browser">No app can open this link.</string>
+    <string name="channel_name">New papers</string>
+    <plurals name="new_papers">
+        <item quantity="one">%d new paper</item>
+        <item quantity="other">%d new papers</item>
+    </plurals>
+</resources>

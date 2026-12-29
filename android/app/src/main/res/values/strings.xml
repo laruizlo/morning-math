@@ -22,4 +22,68 @@
         <item quantity="one">%d new paper</item>
         <item quantity="other">%d new papers</item>
     </plurals>
+
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="digest_settings">What to find</string>
+    <string name="digest_settings_text">These settings choose the papers for the app and the website. Changes are public and start with the next digest.</string>
+    <string name="settings_loading">Getting the settings…</string>
+    <string name="settings_unavailable">Couldn’t get these settings. Check your connection and open this screen again.</string>
+    <string name="settings_offline">Couldn’t check for changes. Showing the copy on this phone.</string>
+    <string name="settings_saved">Saved. It starts with the next digest.</string>
+    <string name="every_paper">Every paper</string>
+    <string name="with_all">all of: %s</string>
+    <string name="without">not: %s</string>
+    <string name="by_authors">always: %s</string>
+    <string name="add_source">Add a source</string>
+    <string name="schedule">Digest days</string>
+    <string name="schedule_daily">Every day</string>
+    <string name="schedule_weekdays">Monday to Friday</string>
+    <string name="schedule_weekly">Mondays</string>
+    <string name="phone_settings">This phone</string>
+    <string name="notify">Notify about new papers</string>
+    <string name="check_every">Check for new papers</string>
+    <string name="wifi_only">Check only on Wi-Fi</string>
+    <string name="keep_days">Keep papers for</string>
+    <plurals name="every_hours">
+        <item quantity="one">Every hour</item>
+        <item quantity="other">Every %d hours</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <string name="source_help">Write one per line. Capitals don’t matter, plurals match too, and * stands for any ending, as in cryptanaly*.</string>
+    <string name="keywords_any">Find papers with any of these</string>
+    <string name="keywords_any_hint">Every paper</string>
+    <string name="keywords_all">They must also have all of these</string>
+    <string name="keywords_none">Leave out papers with any of these</string>
+    <string name="authors">Always include these authors</string>
+    <string name="categories">arXiv categories, such as cs.CR or quant-ph</string>
+    <string name="feeds">Hexagon subjects, such as math.NT, or all</string>
+    <string name="subjects_wrong">Write at least one, such as cs.CR</string>
+    <string name="save_changes">Save changes</string>
+    <string name="remove">Remove</string>
+    <string name="remove_source">Remove this source</string>
+    <string name="remove_question">Remove %s?</string>
+    <string name="remove_text">New digests will leave it out, and its filter is deleted. Papers already found stay.</string>
+    <string name="discard_question">Discard your changes?</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+
+    <string name="access">GitHub access</string>
+    <string name="access_missing">Needed to change what to find</string>
+    <string name="access_set">Set up</string>
+    <string name="access_steps">The settings are saved on GitHub, so the app needs a token that can change them.\n\n1. Create a token on GitHub. Under “Repository access”, choose “Only select repositories” and pick %s.\n2. Copy the token and paste it here.\n\nIt stays on this phone and lasts up to a year.</string>
+    <string name="access_create">Create a token</string>
+    <string name="access_token">Token</string>
+    <string name="access_use">Use token</string>
+    <string name="access_forget">Forget token</string>
+    <string name="access_change">Change token</string>
+    <string name="access_empty">Paste the token here</string>
+    <string name="access_refused">GitHub didn’t accept the token. It may have expired, or may not be allowed to change this repository.</string>
+    <string name="not_saved">Not saved</string>
+    <string name="not_saved_text">Check your connection and try again.</string>
+    <string name="try_again">Try again</string>
 </resources>

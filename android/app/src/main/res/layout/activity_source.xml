@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:id="@+id/heading"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:textColor="@color/heading"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="13dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/line" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/source_help"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/any_label"
+                style="@style/FieldLabel"
+                android:labelFor="@+id/any"
+                android:text="@string/keywords_any" />
+
+            <EditText
+                android:id="@+id/any"
+                style="@style/Field"
+                android:hint="@string/keywords_any_hint" />
+
+            <TextView
+                android:id="@+id/all_label"
+                style="@style/FieldLabel"
+                android:labelFor="@+id/all"
+                android:text="@string/keywords_all" />
+
+            <EditText
+                android:id="@+id/all"
+                style="@style/Field" />
+
+            <TextView
+                android:id="@+id/none_label"
+                style="@style/FieldLabel"
+                android:labelFor="@+id/none"
+                android:text="@string/keywords_none" />
+
+            <EditText
+                android:id="@+id/none"
+                style="@style/Field" />
+
+            <TextView
+                android:id="@+id/authors_label"
+                style="@style/FieldLabel"
+                android:labelFor="@+id/authors"
+                android:text="@string/authors" />
+
+            <EditText
+                android:id="@+id/authors"
+                style="@style/Field" />
+
+            <TextView
+                android:id="@+id/subjects_label"
+                style="@style/FieldLabel"
+                android:labelFor="@+id/subjects" />
+
+            <EditText
+                android:id="@+id/subjects"
+                style="@style/Field" />
+
+            <Button
+                android:id="@+id/save"
+                style="@android:style/Widget.Material.Button.Colored"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:text="@string/save_changes"
+                android:textAllCaps="false"
+                android:textColor="@color/on_link"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/remove"
+                style="@android:style/Widget.Material.Button.Borderless.Colored"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/remove_source"
+                android:textAllCaps="false" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

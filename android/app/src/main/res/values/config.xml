@@ -3,4 +3,6 @@
     <!-- The public GitHub repo and folder that a Morning Math "markdown" channel writes to. -->
     <string name="digest_repo" translatable="false">laruizlo/laruizlo.github.io</string>
     <string name="digest_folder" translatable="false">_morning_math</string>
+    <!-- The config file in that repo, which the settings screen changes. -->
+    <string name="digest_config" translatable="false">.morning-math/config.yml</string>
 </resources>

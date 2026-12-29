@@ -18,13 +18,13 @@ import android.util.Log
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
-/** Looks for new papers every few hours, also when the app is closed, and tells the user about them. */
+/** Looks for new papers from time to time, also when the app is closed, and tells the user about them. */
 class CheckService : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         thread {
             try {
                 val fresh = Library(applicationContext).sync()
-                if (fresh.isNotEmpty()) notifyAbout(this, fresh)
+                if (fresh.isNotEmpty() && Preferences(applicationContext).notify) notifyAbout(this, fresh)
             } catch (e: Exception) {
                 Log.w("MorningMath", "Couldn't check for new papers", e) // the next run tries again
             }
@@ -40,13 +40,17 @@ class CheckService : JobService() {
         private const val CHANNEL = "new_papers"
         const val NOTIFICATION = 1
 
-        fun schedule(context: Context) {
+        /** [restart] applies changed settings to checks that are already planned. */
+        fun schedule(context: Context, restart: Boolean = false) {
+            val preferences = Preferences(context)
             val scheduler = context.getSystemService(JobScheduler::class.java)
-            if (scheduler.getPendingJob(JOB) != null) return // scheduling again would restart the wait
+            if (!restart && scheduler.getPendingJob(JOB) != null) return // scheduling again would restart the wait
             scheduler.schedule(
                 JobInfo.Builder(JOB, ComponentName(context, CheckService::class.java))
-                    .setPeriodic(TimeUnit.HOURS.toMillis(2))
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                    .setPeriodic(TimeUnit.HOURS.toMillis(preferences.hoursBetweenChecks.toLong()))
+                    .setRequiredNetworkType(
+                        if (preferences.wifiOnly) JobInfo.NETWORK_TYPE_UNMETERED else JobInfo.NETWORK_TYPE_ANY,
+                    )
                     .setPersisted(true)
                     .build(),
             )

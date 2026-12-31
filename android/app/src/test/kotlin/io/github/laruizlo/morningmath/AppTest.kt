@@ -4,6 +4,7 @@ import android.app.Application
 import android.app.NotificationManager
 import android.app.job.JobScheduler
 import android.view.View
+import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
 import org.junit.Assert.assertEquals
@@ -132,6 +133,41 @@ class AppTest {
         assertEquals("https://arxiv.org/abs/2612.38191", shadowOf(activity).nextStartedActivity.dataString)
         activity.findViewById<View>(R.id.tab_saved).performClick()
         assertEquals(listOf("arXiv"), titles())
+    }
+
+    @Test
+    fun searchesBothTabsUntilItIsClosed() {
+        library.sync()
+        library.setSaved(library.days().single().papers.first(), true) // the one from ePrint
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        var activity = controller.get()
+        fun sources() = activity.findViewById<ListView>(R.id.list).adapter
+            .let { list -> (0 until list.count).mapNotNull { (list.getItem(it) as? Row.Entry)?.paper?.source } }
+        fun visible(id: Int) = activity.findViewById<View>(id).visibility == View.VISIBLE
+        fun type(text: String) = activity.findViewById<EditText>(R.id.query).setText(text)
+        waitUntil { sources().size == 2 }
+
+        activity.findViewById<View>(R.id.search).performClick()
+        assertTrue(visible(R.id.search_bar))
+        type("enough")
+        assertEquals(listOf("arXiv"), sources())
+        activity.findViewById<View>(R.id.tab_saved).performClick()
+        assertTrue(sources().isEmpty())
+        assertEquals("No papers match your search.", activity.findViewById<TextView>(R.id.empty).text)
+        type("perez")
+        assertEquals(listOf("ePrint"), sources())
+
+        // Turning the phone keeps the search.
+        controller.recreate()
+        activity = controller.get()
+        assertTrue(visible(R.id.search_bar))
+        assertEquals(listOf("ePrint"), sources())
+        activity.findViewById<View>(R.id.tab_papers).performClick()
+        waitUntil { sources() == listOf("ePrint") }
+
+        activity.findViewById<View>(R.id.search_close).performClick()
+        assertTrue(visible(R.id.title_bar))
+        assertEquals(2, sources().size)
     }
 
     private fun waitUntil(condition: () -> Boolean) {

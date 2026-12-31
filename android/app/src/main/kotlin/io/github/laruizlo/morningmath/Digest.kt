@@ -15,6 +15,11 @@ data class Paper(
     val summary: String?,
     val duplicateOf: String?,
 ) {
+    /** What [Search] looks in, as it is shown. Separate lines keep a phrase from running across two of them. */
+    val searchable: String by lazy {
+        (listOf(title) + authors + listOfNotNull(summary, abstract)).joinToString("\n") { searchable(plainTex(it)) }
+    }
+
     fun toJson(): JSONObject = JSONObject()
         .put("title", title)
         .put("link", link)

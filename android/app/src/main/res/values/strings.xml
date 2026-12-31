@@ -5,6 +5,9 @@
     <string name="tab_saved">Saved</string>
     <string name="all_sources">All</string>
     <string name="refresh">Check for new papers</string>
+    <string name="search">Search papers</string>
+    <string name="search_hint">Title, author or abstract</string>
+    <string name="search_close">Close search</string>
     <string name="save">Save</string>
     <string name="unsave">Remove from saved</string>
     <string name="abstract_show">Show abstract</string>
@@ -14,6 +17,7 @@
     <string name="empty_loading">Getting the latest papers…</string>
     <string name="empty_papers">No papers yet.</string>
     <string name="empty_saved">Papers you save with the star appear here.</string>
+    <string name="empty_search">No papers match your search.</string>
     <string name="offline">Couldn’t check for new papers. Showing the copy on this phone.</string>
     <string name="offline_empty">Couldn’t get the papers. Check your connection and try again.</string>
     <string name="no_browser">No app can open this link.</string>

@@ -10,8 +10,8 @@ android {
         applicationId = "io.github.laruizlo.morningmath"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     // An update installs over the app only if it is signed with the same key.

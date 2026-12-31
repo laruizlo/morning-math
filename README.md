@@ -38,6 +38,7 @@ Before you publish abstracts, check that the source allows it. `abstracts` limit
 [`android/`](android) is an app that shows the digests of a `markdown` channel. It reads them from the public GitHub repo they are saved in, so the website itself needs no change.
 
 - It keeps the latest 30 days on the phone, and any papers you star, so they can be read offline.
+- Search finds the papers on the phone that have all your keywords in the title, authors, summary or abstract. Put a phrase in quotes.
 - It looks for new papers about every two hours and sends one notification when there are some. The settings change how often, or turn notifications off.
 - The settings also edit the digest's own config: the keywords, authors, categories and digest days. They are saved as a commit to that repo, so they apply to the website too, from the next digest. This needs a [fine-grained token](https://github.com/settings/personal-access-tokens/new) that can write the contents of that one repo. The app asks for it on the first change and keeps it on the phone, out of backups. Changing a source drops the comments inside its block; the rest of the file stays as it is.
 

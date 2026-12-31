@@ -10,11 +10,18 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
@@ -26,6 +33,8 @@ class MainActivity : Activity() {
     private var saved = emptyList<Paper>()
     private var showSaved = false
     private var source: String? = null // null shows every source
+    private var searching = false
+    private var onBack: Any? = null // an OnBackInvokedCallback, which older versions don't have
     private var checking = false
     private var failed = false
 
@@ -43,6 +52,24 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.tab_saved).setOnClickListener { showTab(saved = true) }
         findViewById<View>(R.id.refresh).setOnClickListener { refresh() }
         findViewById<View>(R.id.settings).setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+
+        findViewById<View>(R.id.search).setOnClickListener { openSearch() }
+        findViewById<View>(R.id.search_close).setOnClickListener { closeSearch() }
+        val query = findViewById<EditText>(R.id.query)
+        query.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(text: CharSequence, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(text: CharSequence, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(text: Editable) {
+                render()
+                findViewById<ListView>(R.id.list).setSelection(0)
+            }
+        })
+        query.setOnEditorActionListener { _, action, _ ->
+            if (action == EditorInfo.IME_ACTION_SEARCH) hideKeyboard()
+            action == EditorInfo.IME_ACTION_SEARCH
+        }
+        // The field restores its own text.
+        if (state?.getBoolean("searching") == true) setSearching(true)
 
         CheckService.schedule(this)
         if (state == null && Build.VERSION.SDK_INT >= 33 &&
@@ -63,6 +90,7 @@ class MainActivity : Activity() {
         super.onSaveInstanceState(state)
         state.putBoolean("showSaved", showSaved)
         state.putString("source", source)
+        state.putBoolean("searching", searching)
     }
 
     /** Shows what is on the phone right away, then what the check brings. */
@@ -96,6 +124,47 @@ class MainActivity : Activity() {
         render()
     }
 
+    @Deprecated("Android 13 and later use the callback instead")
+    override fun onBackPressed() {
+        @Suppress("DEPRECATION")
+        if (searching) closeSearch() else super.onBackPressed()
+    }
+
+    private fun openSearch() {
+        setSearching(true)
+        val query = findViewById<EditText>(R.id.query)
+        query.requestFocus()
+        getSystemService(InputMethodManager::class.java).showSoftInput(query, 0)
+    }
+
+    private fun closeSearch() {
+        hideKeyboard()
+        setSearching(false)
+        findViewById<EditText>(R.id.query).text.clear() // this shows every paper again
+    }
+
+    private fun hideKeyboard() {
+        val query = findViewById<View>(R.id.query)
+        getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(query.windowToken, 0)
+        query.clearFocus()
+    }
+
+    private fun setSearching(on: Boolean) {
+        searching = on
+        findViewById<View>(R.id.title_bar).visibility = if (on) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.search_bar).visibility = if (on) View.VISIBLE else View.GONE
+        if (Build.VERSION.SDK_INT < 33) return
+        // Registered only during a search, so that at other times back leaves the app as usual.
+        (onBack as OnBackInvokedCallback?)?.let(onBackInvokedDispatcher::unregisterOnBackInvokedCallback)
+        onBack = if (on) {
+            OnBackInvokedCallback(::closeSearch).also {
+                onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, it)
+            }
+        } else {
+            null
+        }
+    }
+
     private fun showTab(saved: Boolean) {
         showSaved = saved
         source = null
@@ -114,6 +183,8 @@ class MainActivity : Activity() {
         if (source !in sources) source = null
         renderSources(sources)
 
+        val search = Search(findViewById<EditText>(R.id.query).text.toString())
+        fun isShown(paper: Paper) = (source == null || paper.source == source) && search.matches(paper)
         val rows = if (showSaved) {
             saved.filter(::isShown).map { Row.Entry(it) }
         } else {
@@ -131,6 +202,7 @@ class MainActivity : Activity() {
         empty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
         empty.setText(
             when {
+                all.isNotEmpty() -> R.string.empty_search
                 showSaved -> R.string.empty_saved
                 checking -> R.string.empty_loading
                 failed -> R.string.offline_empty
@@ -138,8 +210,6 @@ class MainActivity : Activity() {
             },
         )
     }
-
-    private fun isShown(paper: Paper) = source == null || paper.source == source
 
     private fun renderSources(sources: List<String>) {
         val row = findViewById<ViewGroup>(R.id.sources)
